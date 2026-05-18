@@ -1,5 +1,6 @@
 import { useRef, useState, type FormEvent } from "react";
 import { SITE } from "../data/site";
+import { DateField } from "./DateField";
 import { Reveal } from "./Reveal";
 
 function todayIso() {
@@ -26,6 +27,7 @@ export function Booking() {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [toastMessage, setToastMessage] = useState("");
   const [errors, setErrors] = useState<Set<string>>(new Set());
+  const [dateFieldKey, setDateFieldKey] = useState(0);
 
   const showToast = (msg: string) => {
     setToastMessage(msg);
@@ -57,6 +59,7 @@ export function Booking() {
     const name = String(data.get("name")).trim();
     showToast(booking.toastSuccess(name));
     form.reset();
+    setDateFieldKey((k) => k + 1);
   };
 
   return (
@@ -86,7 +89,7 @@ export function Booking() {
           </Reveal>
 
           <Reveal>
-            <form className="booking-form" onSubmit={handleSubmit} noValidate>
+            <form className="booking-form" lang="de" onSubmit={handleSubmit} noValidate>
               <div className={`form-row${errors.has("name") ? " form-row--error" : ""}`}>
                 <label htmlFor="name">{booking.form.name}</label>
                 <input
@@ -143,9 +146,29 @@ export function Booking() {
               </div>
 
               <div className="form-row form-row--half">
-                <div className={errors.has("date") ? "form-row--error" : ""}>
-                  <label htmlFor="date">{booking.form.date}</label>
-                  <input id="date" name="date" type="date" required min={todayIso()} />
+                <div className={`form-row${errors.has("date") ? " form-row--error" : ""}`}>
+                  <span className="form-row__legend" id="date-label">
+                    {booking.form.date}
+                  </span>
+                  <DateField
+                    key={dateFieldKey}
+                    name="date"
+                    minDateIso={todayIso()}
+                    hasError={errors.has("date")}
+                    onInteract={() => {
+                      setErrors((prev) => {
+                        const next = new Set(prev);
+                        next.delete("date");
+                        return next;
+                      });
+                    }}
+                    labels={{
+                      day: booking.form.dateDay,
+                      month: booking.form.dateMonth,
+                      year: booking.form.dateYear,
+                      choose: booking.form.dateChoose,
+                    }}
+                  />
                 </div>
                 <div className={errors.has("time") ? "form-row--error" : ""}>
                   <label htmlFor="time">{booking.form.time}</label>

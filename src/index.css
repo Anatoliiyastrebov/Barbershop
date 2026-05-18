@@ -716,6 +716,56 @@ textarea {
   gap: 1rem;
 }
 
+.form-row__legend {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.date-field {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+}
+
+.date-field__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.date-field__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.date-field select {
+  width: 100%;
+  padding: 0.85rem 0.65rem;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 0.88rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.date-field select:focus {
+  outline: none;
+  border-color: var(--gold-dim);
+  box-shadow: 0 0 0 3px rgba(201, 169, 98, 0.12);
+}
+
+.date-field--error select {
+  border-color: #c45c5c;
+}
+
 .form-row--error input,
 .form-row--error select,
 .form-row--error textarea {
@@ -873,6 +923,10 @@ textarea {
   }
 
   .form-row--half {
+    grid-template-columns: 1fr;
+  }
+
+  .date-field {
     grid-template-columns: 1fr;
   }
 }
