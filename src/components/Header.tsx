@@ -17,7 +17,7 @@ export function Header() {
   return (
     <header className={`header ${scrolled ? "header--scrolled" : ""}`} id="top">
       <div className="container header__inner">
-        <a href="#top" className="logo" aria-label="Zur Startseite">
+        <a href="/#top" className="logo" aria-label="Zur Startseite">
           <span className="logo__mark" aria-hidden="true">
             ✦
           </span>
@@ -27,9 +27,9 @@ export function Header() {
         </a>
 
         <nav className="nav" aria-label="Hauptnavigation">
-          <a href="#services">{SITE.nav.services}</a>
-          <a href="#team">{SITE.nav.team}</a>
-          <a href="#booking" className="nav__cta">
+          <a href="/#services">{SITE.nav.services}</a>
+          <a href="/#team">{SITE.nav.team}</a>
+          <a href="/#booking" className="nav__cta">
             {SITE.nav.book}
           </a>
         </nav>
@@ -49,13 +49,13 @@ export function Header() {
       </div>
 
       <div className="mobile-menu" id="mobile-menu" hidden={!menuOpen}>
-        <a href="#services" onClick={closeMenu}>
+        <a href="/#services" onClick={closeMenu}>
           {SITE.nav.services}
         </a>
-        <a href="#team" onClick={closeMenu}>
+        <a href="/#team" onClick={closeMenu}>
           {SITE.nav.team}
         </a>
-        <a href="#booking" onClick={closeMenu}>
+        <a href="/#booking" onClick={closeMenu}>
           {SITE.nav.book}
         </a>
       </div>

@@ -14,6 +14,7 @@ Fiktive Barbershop-Landingpage für ein deutsches Publikum — erstellt als **kr
 - Team (drei fiktive Barbiere)
 - Online-Termin (Demo-Formular, keine Serverübermittlung)
 - Portfolio-Hinweise (Banner, Buchung, Footer)
+- Impressum & Datenschutzerklärung, keine Cookies, Schriften lokal gehostet
 
 ## Start
 
@@ -28,6 +29,16 @@ Produktions-Build:
 npm run build
 npm run preview
 ```
+
+## Deployment (Cloudflare Workers)
+
+```bash
+npm run deploy
+```
+
+Vorher die echten Betreiberangaben in `src/data/legal.ts` eintragen — der Deploy
+bricht ab, solange dort noch Platzhalter stehen (Impressum/Datenschutz unter
+`/impressum` und `/datenschutz`).
 
 ## Hinweis
 

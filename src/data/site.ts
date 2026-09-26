@@ -128,14 +128,14 @@ export const SITE = {
     perks: [
       "Kostenlose Stornierung bis 3 Stunden vorher",
       "Erinnerung am Vortag",
-      "Torstraße 14, 10119 Berlin · U-Bahn Rosenthaler Platz",
+      "Berlin-Mitte (fiktiver Standort)",
     ],
     hours: "Mo–Sa 10:00–20:00, So 11:00–18:00",
     form: {
       name: "Name",
       namePlaceholder: "Wie dürfen wir Sie ansprechen?",
       phone: "Telefon",
-      phonePlaceholder: "+49 151 0000000",
+      phonePlaceholder: "+49 176 04069000",
       service: "Leistung",
       servicePlaceholder: "Leistung wählen",
       barber: "Barbier",
@@ -152,7 +152,7 @@ export const SITE = {
       commentPlaceholder: "Wünsche zum Schnitt",
       submit: "Anfrage senden",
       consent:
-        "Mit dem Absenden stimmen Sie der Verarbeitung personenbezogener Daten zu (Demo — keine Übermittlung).",
+        "Demo — Ihre Eingaben verlassen Ihren Browser nicht und werden nicht gespeichert.",
     },
     slots: ["10:00", "11:30", "13:00", "14:30", "16:00", "17:30", "19:00"],
     barbers: [
@@ -166,10 +166,9 @@ export const SITE = {
   },
 
   footer: {
-    phone: "+49 30 123 45 67",
-    phoneHref: "tel:+49301234567",
-    telegram: "Telegram",
-    telegramHref: "https://t.me/",
+    // Filmrufnummer der Bundesnetzagentur (030 23125 000–999) — dauerhaft nicht vergeben.
+    phone: "+49 30 23125 014",
+    phoneHref: "tel:+493023125014",
     copyright: "© 2026 KLINGE & EISEN (fiktiv)",
   },
 } as const;

@@ -4,7 +4,7 @@ export function Footer() {
   return (
     <footer className="footer">
       <div className="container footer__inner">
-        <a href="#top" className="logo logo--footer" aria-label="Zur Startseite">
+        <a href="/#top" className="logo logo--footer" aria-label="Zur Startseite">
           <span className="logo__mark" aria-hidden="true">
             ✦
           </span>
@@ -21,9 +21,8 @@ export function Footer() {
 
         <div className="footer__links">
           <a href={SITE.footer.phoneHref}>{SITE.footer.phone}</a>
-          <a href={SITE.footer.telegramHref} target="_blank" rel="noopener noreferrer">
-            {SITE.footer.telegram}
-          </a>
+          <a href="/impressum">Impressum</a>
+          <a href="/datenschutz">Datenschutz</a>
         </div>
       </div>
     </footer>
